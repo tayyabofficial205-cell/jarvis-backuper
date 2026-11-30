@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#030712" />
+<title>Jarvis-Backuper Pro — 1-Minute Windows OS & Driver Recovery Suite</title>
+<meta name="description" content="Deploy full Windows + Drivers onto any blank laptop (Dell, HP, Lenovo, Asus, Acer) in under 60 seconds via External NVMe & Bootable WinPE. Powered by J.A.R.V.I.S. AI." />
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030712;--card:rgba(13,24,42,.82);--cy:#00e5ff;--gr:#10b981;--gold:#fbbf24;--tx:#f1f5f9;--mu:#94a3b8;--ln:rgba(0,229,255,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(45% 35% at 18% 18%,rgba(0,229,255,.15),transparent 70%),radial-gradient(40% 35% at 82% 28%,rgba(16,185,129,.13),transparent 70%)}
+.strip{position:relative;z-index:20;text-align:center;padding:10px 16px;font-size:.84rem;font-weight:600;color:#cffafe;background:linear-gradient(90deg,transparent,rgba(6,78,59,.7),rgba(14,116,144,.7),transparent);border-bottom:1px solid var(--ln)}
+.strip b{color:var(--gold)}
+.nav-wrap{position:sticky;top:10px;z-index:50;display:flex;justify-content:center;padding:0 16px;margin-top:10px}
+.nav{width:100%;max-width:1160px;display:flex;align-items:center;justify-content:space-between;padding:10px 16px 10px 22px;border-radius:999px;background:rgba(6,13,26,.86);backdrop-filter:blur(16px);border:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Orbitron',sans-serif;font-weight:900;color:#fff;text-decoration:none;letter-spacing:1.2px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--cy);box-shadow:0 0 14px var(--cy)}
+.links{display:flex;gap:22px}.links a{color:#cbd5e1;text-decoration:none;font-size:.88rem;font-weight:500}.links a:hover{color:var(--cy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn-cy{background:linear-gradient(135deg,#00e5ff,#10b981);color:#030712;padding:12px 26px;box-shadow:0 0 28px rgba(0,229,255,.35)}.btn-cy:hover{transform:translateY(-2px);box-shadow:0 0 44px rgba(0,229,255,.65)}
+.btn-g{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.18);padding:12px 26px}.btn-g:hover{border-color:var(--cy);background:rgba(255,255,255,.11)}
+.btn-lg{padding:16px 34px;font-size:1.04rem}
+.wrap{position:relative;z-index:10;max-width:1160px;margin:0 auto;padding:0 20px}
+.hero{text-align:center;padding:64px 10px 76px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.42);color:#6ee7b7;font-size:.8rem;font-weight:700;margin-bottom:20px}
+h1{font-size:clamp(2.3rem,5vw,4rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-bottom:18px}
+h1 span{background:linear-gradient(90deg,#00e5ff,#38bdf8,#10b981);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{color:var(--mu);font-size:1.12rem;max-width:660px;margin:0 auto 30px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.meta{margin-top:20px;font-size:.85rem;color:#7dd3fc;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.meta span::before{content:"✓ ";color:var(--gr);font-weight:800}
+#toast{display:none;margin:18px auto 0;max-width:540px;padding:12px 18px;border-radius:14px;background:rgba(16,185,129,.14);border:1px solid #10b981;color:#a7f3d0;font-size:.9rem;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.stat{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:22px}.stat b{display:block;font-family:'Orbitron';font-size:1.7rem;color:var(--cy)}.stat span{font-size:.84rem;color:var(--mu)}
+.blk{padding:80px 0}
+.eyebrow{text-align:center;color:var(--cy);font-size:.76rem;font-weight:700;letter-spacing:3px;margin-bottom:10px;text-transform:uppercase}
+h2{text-align:center;font-size:clamp(1.85rem,3.8vw,2.75rem);font-weight:800;margin-bottom:14px}
+.lead{text-align:center;color:var(--mu);max-width:650px;margin:0 auto 44px;font-size:1.02rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:26px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:var(--cy)}
+.card h3{margin:8px 0;color:#fff;font-size:1.08rem}.card p{color:var(--mu);font-size:.92rem}
+.term{padding:24px;font-family:Consolas,monospace;font-size:.92rem;background:#040812;border:1px solid var(--cy);border-radius:18px;color:#6ee7b7;white-space:pre-line;margin-top:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chip{padding:9px 16px;border-radius:999px;background:rgba(0,229,255,.08);border:1px solid var(--ln);color:#cffafe;font-size:.85rem;font-weight:600;cursor:pointer}.chip:hover{border-color:var(--cy)}
+.price-box{background:linear-gradient(135deg,rgba(0,229,255,.12),rgba(16,185,129,.12));border:1px solid var(--cy);border-radius:26px;padding:48px 24px;text-align:center}
+details{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px 22px;margin-bottom:12px;cursor:pointer}
+summary{font-weight:700;color:#fff}
+details p{margin-top:10px;color:var(--mu);font-size:.92rem}
+footer{text-align:center;padding:36px 20px;color:var(--mu);font-size:.88rem;border-top:1px solid var(--ln);margin-top:60px}
+@media(max-width:900px){.stats,.grid-3{grid-template-columns:1fr}.links{display:none}}
+</style>
+</head>
+<body>
+<div class="strip">⚡ <b>JARVIS-BACKUPER PRO v1.0:</b> Restore Full Windows + Drivers in <b>60 Seconds</b> • Offline NVMe &amp; WinPE • <b>150 AED Lifetime Pro</b></div>
+
+<div class="nav-wrap">
+  <nav class="nav">
+    <a class="brand" href="#"><span class="dot"></span>JARVIS-BACKUPER PRO</a>
+    <div class="links">
+      <a href="#workflow">How It Works</a>
+      <a href="#features">Features</a>
+      <a href="#demo">Live Simulation</a>
+      <a href="#pricing">150 AED Pro</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-cy" href="https://github.com" onclick="showToast()">⬇ Download Pro (.EXE)</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="badge">◈ AOMEI-CLASS SPEED • POWERED BY J.A.R.V.I.S. AI</div>
+    <h1>Restore Full Windows &amp; Drivers in <span>60 Seconds</span></h1>
+    <p class="sub">Deploy pre-configured master Windows images (.WIM / .ESD) from your External NVMe SSD onto any blank laptop (Dell, HP, Lenovo, Asus, Acer) in under 1 minute — completely offline via Bootable USB &amp; J.A.R.V.I.S. AI.</p>
+    <div class="cta">
+      <a class="btn btn-cy btn-lg" href="https://github.com" onclick="showToast()">⬇ Download Jarvis-Backuper-Pro.exe</a>
+      <a class="btn btn-g btn-lg" href="#pricing">🔑 Lifetime License (150 AED)</a>
+    </div>
+    <div class="meta">
+      <span>Windows 10 / 11 + WinPE</span>
+      <span>Auto-Formats Blank Internal SSD</span>
+      <span>Read-Only NVMe Backup Protection</span>
+      <span>Connected with J.A.R.V.I.S. 10.0</span>
+    </div>
+    <div id="toast">⬇ Downloading <b>Jarvis-Backuper-Pro.exe</b> directly to your PC — Double-click to launch!</div>
+
+    <div class="stats">
+      <div class="stat"><b>~55s</b><span>Full OS + Drivers Restore</span></div>
+      <div class="stat"><b>100%</b><span>Offline NVMe &amp; WinPE</span></div>
+      <div class="stat"><b>ALL</b><span>Dell, HP, Lenovo, Asus, Acer</span></div>
+      <div class="stat"><b>150 AED</b><span>Lifetime Hardware-Locked Pro</span></div>
+    </div>
+  </section>
+
+  <section class="blk" id="workflow">
+    <div class="eyebrow">2-DRIVE ARCHITECTURE</div>
+    <h2>How Jarvis-Backuper Pro Works</h2>
+    <p class="lead">Designed for laptop showrooms, IT repair centers, and system engineers who deploy dozens of laptops daily.</p>
+    <div class="grid-3">
+      <div class="card"><h3>1️⃣ 32 GB Bootable WinPE USB</h3><p>Boot any blank or crashed laptop directly into Jarvis-Backuper Pro — zero internet connection required.</p></div>
+      <div class="card"><h3>2️⃣ External NVMe Backup Vault</h3><p>Store master .WIM/.ESD images for all laptop models on a high-speed NVMe enclosure. Locked as Read-Only so backups are never overwritten.</p></div>
+      <div class="card"><h3>3️⃣ 1-Minute Internal SSD Restore</h3><p>Tell J.A.R.V.I.S. the laptop model — it auto-partitions the blank internal SSD (GPT/EFI/NTFS) and deploys Windows + Drivers in ~55 seconds.</p></div>
+    </div>
+  </section>
+
+  <section class="blk" id="features">
+    <div class="eyebrow">ENTERPRISE CAPABILITIES</div>
+    <h2>Built for Speed, Safety &amp; Zero Driver Headaches</h2>
+    <div class="grid-3">
+      <div class="card"><h3>🚀 Wimlib / DISM NVMe Engine</h3><p>Block-level high-speed image streaming eliminates 30-minute Windows setup screens.</p></div>
+      <div class="card"><h3>🛡 Hardware BusType Safety Lock</h3><p>Separates External USB NVMe storage from Internal NVMe/SATA target disks automatically.</p></div>
+      <div class="card"><h3>🤖 J.A.R.V.I.S. AI Command Bar</h3><p>Just type or say the model name — JARVIS matches the backup image and launches deployment.</p></div>
+      <div class="card"><h3>💾 1-Click Master Image Capture</h3><p>Turn any configured laptop into a reusable master .WIM backup image on your NVMe drive.</p></div>
+      <div class="card"><h3>🔐 Offline 150 AED License Guard</h3><p>Cryptographic Hardware-ID activation works 100% offline inside WinPE environments.</p></div>
+      <div class="card"><h3>🔗 J.A.R.V.I.S. 10.0 Integration</h3><p>Launch directly from J.A.R.V.I.S. 10.0 Command Center via the <b>!backuper</b> command.</p></div>
+    </div>
+  </section>
+
+  <section class="blk" id="demo">
+    <div class="eyebrow">LIVE ENGINE PREVIEW</div>
+    <h2>See the 60-Second Restore Pipeline</h2>
+    <div class="chips">
+      <button class="chip" onclick="sim('NVMe mein laptop ka backup para hai, internal SSD mein restore kar do','[15%] Locked External NVMe Source (Read-Only): Master_Windows_10.wim\n[38%] Formatted Blank Internal SSD (Disk 0 -> GPT/EFI/NTFS)\n[75%] Streamed Full Windows + Drivers at NVMe Speed\n[100%] UEFI Bootloader Installed (BCDBoot) — Completed in 54.2 Seconds!')">🚀 Simulate 1-Min Restore</button>
+      <button class="chip" onclick="sim('Capture Master Backup -> Laptop_Master.wim','[25%] Scanning Internal OS Partition (C:)...\n[65%] Compressing Master Image -> NVMe:\\JARVIS_IMAGES\\Laptop_Master.wim\n[100%] Master Backup Verified & Ready for Unlimited Deployments!')">💾 Simulate Master Backup</button>
+      <button class="chip" onclick="sim('Check Disk & Safety Map','[SAFE] Internal Target: Disk 0 (NVMe 512GB) -> UNLOCKED FOR RESTORE\n[PROTECTED] External Source: Disk 1 (USB NVMe 1TB) -> WRITE-PROTECTED')">🛡 Check Safety Lock</button>
+    </div>
+    <div class="term" id="term">[JARVIS-BACKUPER PRO READY] Click any simulation button above to preview live deployment...</div>
+  </section>
+
+  <section class="blk" id="pricing">
+    <div class="price-box">
+      <div class="badge" style="color:#fbbf24;border-color:#fbbf24">COMMERCIAL LICENSE • UAE &amp; GLOBAL</div>
+      <h2 style="margin-bottom:10px">Jarvis-Backuper Pro — 150 AED</h2>
+      <p class="sub" style="margin-bottom:26px">Download the official executable below, launch it to view your unique Hardware ID (JRV-XXXX-XXXX-XXXX), and activate your lifetime offline license for <b>150 AED</b>.</p>
+      <a class="btn btn-cy btn-lg" href="https://github.com" onclick="showToast()">⬇ Download Jarvis-Backuper-Pro.exe</a>
+    </div>
+  </section>
+
+  <section class="blk" id="faq">
+    <div class="eyebrow">FAQ</div>
+    <h2>Frequently Asked Questions</h2>
+    <div style="max-width:820px;margin:0 auto">
+      <details><summary>Can it install Windows onto a brand-new blank laptop SSD?</summary><p>Yes. Jarvis-Backuper Pro automatically creates GPT, EFI, and NTFS partitions on blank internal SSDs and configures the UEFI bootloader after restoring your Windows image.</p></details>
+      <details><summary>Will my External NVMe drive with backups ever get formatted?</summary><p>No. Our Hardware BusType Safety Lock strictly isolates USB-attached NVMe enclosures as Read-Only sources and only targets internal laptop disks.</p></details>
+      <details><summary>How does the 150 AED offline license work?</summary><p>When you open Jarvis-Backuper Pro, it displays a unique Hardware ID. Send that ID to us after your 150 AED payment to receive an offline activation key that unlocks Pro features permanently without needing internet.</p></details>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p><b>Jarvis-Backuper Pro v1.0</b> · Built by <b>Tayyab Official (Sharjah, UAE)</b> · Connected with J.A.R.V.I.S. 10.0</p>
+</footer>
+
+<script>
+function showToast(){document.getElementById('toast').style.display='block'}
+function sim(c,r){document.getElementById('term').textContent='Commander > '+c+'\n\n'+r}
+</script>
+</body>
+</html>
